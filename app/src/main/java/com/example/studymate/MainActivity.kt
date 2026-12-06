@@ -1,6 +1,11 @@
 
 package com.example.studymate
-
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.ui.Modifier
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -23,32 +28,46 @@ class MainActivity : ComponentActivity() {
         taskController = TaskDataController(this, lifecycleScope)
 
         setContent {
-            TaskListScreen(
-                tasks = tasks.value,
-
-                onAdd = {
-                    val intent = Intent(this, TaskFormActivity::class.java)
-                    startActivity(intent)
-                },
-
-                onEdit = { taskId ->
-                    val intent = Intent(this, TaskFormActivity::class.java)
-                    intent.putExtra("TASK_ID", taskId)
-                    startActivity(intent)
-                },
-
-                onDelete = { task ->
-                    taskController.deleteTask(task) {
-                        loadTasks()
-                    }
-                },
-
-                onToggleComplete = { task ->
-                    taskController.toggleComplete(task) {
-                        loadTasks()
-                    }
+            Column {
+                Button(
+                    onClick = {
+                        val intent = Intent(this@MainActivity, AiAssistantActivity::class.java)
+                        startActivity(intent)
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Open AI Assistant")
                 }
-            )
+
+                Box(modifier = Modifier.weight(1f)) {
+                    TaskListScreen(
+                        tasks = tasks.value,
+
+                        onAdd = {
+                            val intent = Intent(this@MainActivity, TaskFormActivity::class.java)
+                            startActivity(intent)
+                        },
+
+                        onEdit = { taskId ->
+                            val intent = Intent(this@MainActivity, TaskFormActivity::class.java)
+                            intent.putExtra("TASK_ID", taskId)
+                            startActivity(intent)
+                        },
+
+                        onDelete = { task ->
+                            taskController.deleteTask(task) {
+                                loadTasks()
+                            }
+                        },
+
+                        onToggleComplete = { task ->
+                            taskController.toggleComplete(task) {
+                                loadTasks()
+                            }
+                        }
+                    )
+                }
+            }
         }
     }
 

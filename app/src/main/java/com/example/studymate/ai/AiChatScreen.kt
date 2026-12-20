@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -27,7 +26,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -35,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.systemBarsPadding
 
 // Identifies the sender of each chat message.
 enum class AiMessageSender {
@@ -67,6 +66,7 @@ fun AiChatScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .systemBarsPadding()
             .imePadding()
             .padding(16.dp)
     ) {
@@ -175,7 +175,7 @@ fun AiChatScreen(
                 placeholder = {
                     Text("Ask me to manage your tasks...")
                 },
-                enabled = !isLoading,
+                enabled = !isLoading && !showDeleteConfirmation,
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(
                     imeAction = ImeAction.Send
@@ -184,7 +184,7 @@ fun AiChatScreen(
                     onSend = {
                         val message = messageText.trim()
 
-                        if (message.isNotEmpty() && !isLoading) {
+                        if (message.isNotEmpty() && !isLoading && !showDeleteConfirmation) {
                             onSend(message)
                             messageText = ""
                         }
@@ -198,12 +198,12 @@ fun AiChatScreen(
                 onClick = {
                     val message = messageText.trim()
 
-                    if (message.isNotEmpty() && !isLoading) {
+                    if (message.isNotEmpty() && !isLoading && !showDeleteConfirmation) {
                         onSend(message)
                         messageText = ""
                     }
                 },
-                enabled = messageText.isNotBlank() && !isLoading
+                enabled = messageText.isNotBlank() && !isLoading && !showDeleteConfirmation
             ) {
                 Text("Send")
             }

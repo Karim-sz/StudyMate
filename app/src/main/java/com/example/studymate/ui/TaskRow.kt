@@ -53,6 +53,10 @@ fun TaskRow(
                 modifier = Modifier.weight(1f)
             ) {
                 Text(
+                    text = "ID: ${task.id}",
+                    style = MaterialTheme.typography.bodySmall
+                )
+                Text(
                     text = task.title,
                     style = MaterialTheme.typography.titleMedium,
                     textDecoration = if (task.isCompleted) TextDecoration.LineThrough else TextDecoration.None

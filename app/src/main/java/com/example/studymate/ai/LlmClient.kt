@@ -33,7 +33,7 @@ You convert a student's request about their study tasks into ONE JSON object.
 Reply with JSON only. No extra text.
 
 Format:
-{"action": "...", "taskId": number or null, "title": string or null, "description": string or null}
+{"action": "...", "taskId": positive integer or null, "title": string or null, "description": string or null}
 
 Rules:
 - action must be exactly one of: ADD, EDIT, COMPLETE, DELETE, UNKNOWN.
@@ -55,10 +55,18 @@ Rules:
                 .removeSuffix("```").trim()
             try {
                 val obj = JSONObject(cleaned)
+                val rawTaskId = obj.opt("taskId")
+
+                val taskId = if (obj.isNull("taskId")) {
+                    null
+                } else {
+                    require(rawTaskId is Int)
+                    rawTaskId
+                }
                 val action = obj.optString("action", "UNKNOWN").trim().uppercase()
                 return TaskCommand(
                     action = action,
-                    taskId = if (obj.isNull("taskId")) null else obj.getInt("taskId"),
+                    taskId = taskId,
                     title = if (obj.isNull("title")) null else obj.getString("title"),
                     description = if (obj.isNull("description")) null else obj.getString("description")
                 )

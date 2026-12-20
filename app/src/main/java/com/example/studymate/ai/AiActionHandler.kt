@@ -11,7 +11,15 @@ class AiActionHandler(
         command: TaskCommand,
         onResult: (AiResult) -> Unit
     ) {
-
+        if (pendingDeleteCommand != null) {
+            onResult(
+                AiResult(
+                    AiResultStatus.CONFIRMATION_REQUIRED,
+                    "Please confirm or cancel the pending deletion first."
+                )
+            )
+            return
+        }
         when (val action = command.action.trim().uppercase()) {
 
             "ADD" -> {
@@ -39,8 +47,8 @@ class AiActionHandler(
                     return
                 }
 
-                if (command.title.isNullOrBlank() &&
-                    command.description.isNullOrBlank()
+                if (command.title == null &&
+                    command.description == null
                 ) {
                     onResult(
                         AiResult(
@@ -79,22 +87,13 @@ class AiActionHandler(
                     return
                 }
 
-                if (pendingDeleteCommand != null) {
-                    onResult(
-                        AiResult(
-                            AiResultStatus.ERROR,
-                            "Another delete confirmation is already pending."
-                        )
-                    )
-                    return
-                }
 
                 pendingDeleteCommand = command.copy(action = action)
 
                 onResult(
                     AiResult(
                         AiResultStatus.CONFIRMATION_REQUIRED,
-                        "Are you sure you want to delete this task?"
+                        "Are you sure you want to delete task ${command.taskId}?"
                     )
                 )
             }

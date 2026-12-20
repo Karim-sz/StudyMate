@@ -38,7 +38,7 @@ class AiTaskExecutor(
 
     private fun editTask(command: TaskCommand, onResult: (AiResult) -> Unit) {
         val taskId = command.taskId
-        if (taskId == null) {
+        if (taskId == null || taskId <= 0) {
             onResult(error("Edit needs a task id. Nothing was changed."))
             return
         }
@@ -69,7 +69,7 @@ class AiTaskExecutor(
 
     private fun completeTask(command: TaskCommand, onResult: (AiResult) -> Unit) {
         val taskId = command.taskId
-        if (taskId == null) {
+        if (taskId == null || taskId <= 0) {
             onResult(error("Complete needs a task id. Nothing was changed."))
             return
         }
@@ -93,7 +93,7 @@ class AiTaskExecutor(
 
     private fun deleteTask(command: TaskCommand, onResult: (AiResult) -> Unit) {
         val taskId = command.taskId
-        if (taskId == null) {
+        if (taskId == null || taskId <= 0) {
             onResult(error("Delete needs a task id. Nothing was deleted."))
             return
         }

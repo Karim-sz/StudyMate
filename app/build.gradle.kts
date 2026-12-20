@@ -12,6 +12,7 @@ val localProperties = Properties().apply {
     }
 }
 val geminiApiKey: String = localProperties.getProperty("GEMINI_API_KEY") ?: ""
+val mockitoAgent: Configuration = configurations.create("mockitoAgent")
 
 android {
     namespace = "com.example.studymate"
@@ -46,6 +47,11 @@ android {
         compose = true
         buildConfig = true
     }
+    testOptions {
+        unitTests.all {
+            it.jvmArgs("-javaagent:${mockitoAgent.asPath}", "-XX:+EnableDynamicAgentLoading")
+        }
+    }
 }
 
 dependencies {
@@ -67,6 +73,9 @@ dependencies {
 
     testImplementation("org.json:json:20240303")
     testImplementation(libs.junit)
+    testImplementation("org.mockito:mockito-core:5.25.0")
+    testImplementation("org.mockito.kotlin:mockito-kotlin:5.4.0")
+    mockitoAgent("org.mockito:mockito-core:5.25.0") { isTransitive = false }
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)

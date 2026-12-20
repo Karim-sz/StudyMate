@@ -15,6 +15,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.studymate.data.Task
 import com.example.studymate.data.TaskDataController
 import com.example.studymate.ui.TaskListScreen
+import android.widget.Toast
 
 class MainActivity : ComponentActivity() {
 
@@ -37,6 +38,27 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text("Open AI Assistant")
+                }
+
+                Button(
+                    onClick = {
+                        val intent = packageManager.getLaunchIntentForPackage(
+                            "com.example.studymate_pomodoro"
+                        )
+
+                        if (intent != null) {
+                            startActivity(intent)
+                        } else {
+                            Toast.makeText(
+                                this@MainActivity,
+                                "Pomodoro app is not installed",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Open Pomodoro")
                 }
 
                 Box(modifier = Modifier.weight(1f)) {
